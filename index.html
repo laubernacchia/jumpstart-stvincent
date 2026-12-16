@@ -820,7 +820,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
 .ec-st{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:1px solid #EEF1F4;min-width:0}
 .ec-st:first-child{padding-left:0;border-left:0}
 .ec-st b{font-size:22px;line-height:26px;font-weight:800}
-.ec-st span{font-size:14px;color:#6B7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec-st > span{font-size:14px;color:#6B7684;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ec-sec{display:flex;flex-direction:column;gap:2px;padding:12px 18px 4px}
 .ec-cap{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6B7684;margin-bottom:4px}
 .ec-ln .js-chip{white-space:nowrap;flex:0 0 auto}
@@ -831,7 +831,8 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
 /* p79 · start a school visit */
 .js-mwrap .js-ddmenu{max-height:252px;overflow-y:auto}
 .ps-stats .ec-st b{font-size:32px !important;line-height:38px !important;font-weight:800 !important;color:#1F2A37}
-.ps-stats .ec-st span{font-size:15px !important}
+.ps-stats .ec-st > span{font-size:15px !important}
+.ec-st b span{font:inherit !important;color:inherit !important;white-space:nowrap}
 .ps-stats{padding:16px 0 !important}
 .ps-empty{min-height:210px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:18px;border:1.5px dashed #C9D3DD;border-radius:14px;font-size:15px;color:#6B7684;text-align:center}
 .ps-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -854,13 +855,16 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
 .tt-seg{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:0;border-left:1px solid #EEF1F4;background:transparent;font:inherit;text-align:left;cursor:pointer;border-radius:0;transition:background-color .2s ease}
 .tt-seg:first-child{border-left:0;padding-left:0}
 .tt-seg:hover{background:#F4F7FB}
-.tt-seg span{font-size:15px;color:#3B4652;white-space:nowrap}
+.tt-seg > span{font-size:15px;color:#3B4652;white-space:nowrap}
 .tt-seg b{font-size:24px;line-height:28px;font-weight:700;color:#1F2A37}
 .tt-cc{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid #F6C9CF;border-radius:12px;background:#FFF5F6;color:#A12B3A;font:inherit;cursor:pointer;transition:background-color .2s ease}
 .tt-cc:hover{background:#FDE7E7}
 .tt-cc strong{display:block;font-size:16px;font-weight:700}
 .tt-cc-s{display:block;font-size:14px;color:#6B7684}
 .tt-ok{display:block;padding:10px 12px;border-radius:12px;background:#E6F3E2;color:#2F6B2E;font-size:15px;font-weight:600}
+.ec-st b span,.tt-seg b span{font:inherit !important;color:inherit !important}
+/* p94 chips and pills hug their content: never wrap to two lines */
+.js-chip,.js-pill,.js-chip-btn,.as-chips > *{white-space:nowrap !important;flex:0 0 auto;width:max-content;max-width:none}
 /* p92 begin coaching picker */
 .bp-bar2 .to-pills{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .to-pill{white-space:nowrap;flex:0 0 auto}
@@ -1203,7 +1207,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <sc-for list="{{ clsStatus }}" as="r" hint-placeholder-count="4">
               <button class="js-card js-hov" onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; font-family: inherit; text-align: left; cursor: pointer">
                 <span class="js-kpi-l">{{ r.l }}</span>
-                <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t }}</span>
+                <span class="js-pill" style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t }}</span>
                 <span class="js-foot"><span class="js-upd" title="Last update {{ r.upd }}"><svg class="js-updi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="js-updw">Last update </span><span class="js-updw2">Updated </span>{{ r.updS }}</span><span class="js-cta2" aria-hidden="true">{{ r.cta }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
               </button>
             </sc-for>
@@ -1218,7 +1222,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
           <sc-if value="{{ paceAll }}" hint-placeholder-val="{{ true }}">
             <div class="js-card js-pacec" role="group" aria-label="{{ paceAvg.aria }}">
               <div class="js-pacec-main">
-                <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="js-kpi-l">{{ paceAvg.title }}</span><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ paceAvg.book }}</span></span>
+                <span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="js-kpi-l">{{ paceAvg.title }}</span><span class="js-pill" style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ paceAvg.book }}</span></span>
                 <span style="display: flex; align-items: baseline; gap: 8px"><span class="js-kpi-v">{{ paceAvg.v }}</span><span style="font-size: 15px; color: #6B7684">of 12</span></span>
                 <span style="align-self: flex-start; display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ paceAvg.chipBg }}; color: {{ paceAvg.chipFg }}; font-size: 15px; font-weight: 600">{{ paceAvg.chip }}</span>
               </div>
@@ -1239,7 +1243,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <div class="js-card" role="group" aria-label="{{ t.aria }}" style="padding: 16px">
               <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">{{ t.title }}</h3><span class="js-chip" style="background: {{ t.chipBg }}; color: {{ t.chipFg }}">{{ t.chip }}</span></div>
               <span class="js-upd">Last update {{ t.upd }}</span>
-              <span style="display: inline-flex; align-items: center; height: 28px; margin-top: 14px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 500">{{ t.book }}</span>
+              <span class="js-pill" style="display: inline-flex; align-items: center; height: 28px; margin-top: 14px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 500">{{ t.book }}</span>
               <div style="overflow-x: auto; margin-top: 6px">
                 <ol class="js-pace" aria-label="Pace tracker" style="list-style: none; margin: 0">
                   <sc-for list="{{ t.nodes }}" as="n" hint-placeholder-count="16">
@@ -1283,7 +1287,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
               <span class="js-foot"><span class="js-upd" title="Last update {{ cur.upd }}"><svg class="js-updi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="js-updw">Last update </span><span class="js-updw2">Updated </span>{{ cur.updS }}</span><span class="js-cta2" aria-hidden="true">View students<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
             </button>
             <button class="js-card js-hov js-kpi" onClick="{{ openOnTrack }}" aria-label="{{ onTrackAria }}" style="border: 1px solid #DCE3EA">
-              <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span class="js-kpi-l">Students on track</span><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ cur.clsBg }}; color: {{ cur.clsFg }}; font-size: 15px; font-weight: 600">{{ cur.clsChip }}</span></span>
+              <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span class="js-kpi-l">Students on track</span><span class="js-pill" style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ cur.clsBg }}; color: {{ cur.clsFg }}; font-size: 15px; font-weight: 600">{{ cur.clsChip }}</span></span>
               <span style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span class="js-kpi-v">{{ cur.onTrackPct }}%</span><span style="font-size: 15px; color: #6B7684">{{ cur.progOn }}</span></span>
               <span style="font-size: 15px; color: #6B7684">{{ cur.onTrack }} of {{ cur.assessed }} assessed students</span>
               <span class="js-foot"><span class="js-upd" title="Last update {{ cur.upd }}"><svg class="js-updi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="js-updw">Last update </span><span class="js-updw2">Updated </span>{{ cur.updS }}</span><span class="js-cta2" aria-hidden="true">View students<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
@@ -1824,7 +1828,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
                   <sc-for list="{{ sp.checks }}" as="ck" hint-placeholder-count="3">
                     <div style="display: flex; flex-direction: column; gap: 8px">
                       <sc-if value="{{ ck.isSeg }}" hint-placeholder-val="{{ false }}">
-                        <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px"><strong style="font-weight: 600; color: #1F2A37">{{ ck.t }}</strong><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #6B7684">Current competency<span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ ck.cbg }}; color: {{ ck.cfg }}; font-size: 15px; font-weight: 600">{{ ck.v }}</span></span></span>
+                        <span style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px"><strong style="font-weight: 600; color: #1F2A37">{{ ck.t }}</strong><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #6B7684">Current competency<span class="js-pill" style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ ck.cbg }}; color: {{ ck.cfg }}; font-size: 15px; font-weight: 600">{{ ck.v }}</span></span></span>
                         <span role="img" aria-label="{{ ck.t }}: {{ ck.v }}" style="display: flex; gap: 4px"><sc-for list="{{ ck.segs }}" as="sg" hint-placeholder-count="3"><span style="flex: 1 1 0; display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 10px; border-radius: 5px; background: {{ sg.bg }}"></span><span style="font-size: 15px; color: {{ sg.fg }}; font-weight: {{ sg.w }}">{{ sg.ic }}{{ sg.t }}</span></span></sc-for></span>
                         <span style="font-size: 15px; color: #6B7684">{{ ck.a }}</span>
                       </sc-if>
@@ -1967,7 +1971,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             </nav>
             <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px">
               <span aria-hidden="true" style="flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; background: {{ td.status.bg }}; color: {{ td.status.fg }}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">{{ td.ini }}</span>
-              <div style="min-width: 0"><h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ td.n }}</h1><span style="display: block; font-size: 15px; color: #5F6B78">{{ td.role }}</span><span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px"><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ td.status.bg }}; color: {{ td.status.fg }}; font-size: 15px; font-weight: 600">{{ td.status.t }}</span><span style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ td.lvlTxt }}</span><span title="Certification levels are being defined with Jumpstart" style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-radius: 13px; border: 1px dashed #B9C4D0; background: #FFFFFF; color: #3B4652; font-size: 15px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg>{{ td.certTxt }}</span></span></div>
+              <div style="min-width: 0"><h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ td.n }}</h1><span style="display: block; font-size: 15px; color: #5F6B78">{{ td.role }}</span><span style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px"><span class="js-pill" style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ td.status.bg }}; color: {{ td.status.fg }}; font-size: 15px; font-weight: 600">{{ td.status.t }}</span><span class="js-pill" style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ td.lvlTxt }}</span><span title="Certification levels are being defined with Jumpstart" style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; border-radius: 13px; border: 1px dashed #B9C4D0; background: #FFFFFF; color: #3B4652; font-size: 15px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"></circle><path d="M8.5 14 7 22l5-3 5 3-1.5-8"></path></svg>{{ td.certTxt }}</span></span></div>
             </div>
           </div>
           <div class="js-head-act">
@@ -1996,7 +2000,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <sc-for list="{{ td.st }}" as="r" hint-placeholder-count="4">
               <button class="js-card js-hov" onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 14px 16px 14px; font-family: inherit; text-align: left; cursor: pointer">
                 <span class="js-kpi-l">{{ r.l }}</span>
-                <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t }}</span>
+                <span class="js-pill" style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t }}</span>
                 <span class="js-foot"><span class="js-upd" title="Last update {{ r.upd }}"><svg class="js-updi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="js-updw">Last update </span><span class="js-updw2">Updated </span>{{ r.updS }}</span><span class="js-cta2" aria-hidden="true">View classes<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
               </button>
             </sc-for>
@@ -2004,7 +2008,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
           <div class="js-card" style="padding: 16px">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; color: #1F2A37">Pace tracker</h3><span class="js-chip" style="background: {{ td.paceCh.bg }}; color: {{ td.paceCh.fg }}">{{ td.paceCh.t }}</span></div>
             <span class="js-upd">Last update {{ td.paceUpd }}</span>
-            <span style="display: inline-flex; align-items: center; height: 28px; margin-top: 14px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 500">{{ td.book }}</span>
+            <span class="js-pill" style="display: inline-flex; align-items: center; height: 28px; margin-top: 14px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 500">{{ td.book }}</span>
             <div style="overflow-x: auto; margin-top: 6px">
               <ol class="js-pace" aria-label="Pace tracker" style="list-style: none; margin: 0">
                 <sc-for list="{{ td.pace }}" as="n" hint-placeholder-count="16">
@@ -2063,7 +2067,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <div class="js-g2" style="gap: 0 28px">
               <sc-for list="{{ td.compRows }}" as="r" hint-placeholder-count="11">
                 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 2px; border-bottom: 1px solid #EEF1F4">
-                  <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; color: #1F2A37">{{ r.t }}<sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ r.newT }}</span></sc-if></span>
+                  <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; color: #1F2A37">{{ r.t }}<sc-if value="{{ r.isNew }}" hint-placeholder-val="{{ false }}"><span class="js-pill" style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ r.newT }}</span></sc-if></span>
                   <span style="flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 96px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t2 }}</span>
                 </div>
               </sc-for>
@@ -2141,7 +2145,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
                 <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #EEF1F4">
                   <span style="font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6B7684">Strengths</span>
                   <div style="display: flex; flex-wrap: wrap; gap: 8px">
-                    <sc-for list="{{ td.visit.strengths }}" as="x" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #E3E6EA; border-radius: 15px; background: #FFFFFF; font-size: 15px; color: #1F2A37"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F9A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{ x }}</span></sc-for>
+                    <sc-for list="{{ td.visit.strengths }}" as="x" hint-placeholder-count="3"><span class="js-pill" style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #E3E6EA; border-radius: 15px; background: #FFFFFF; font-size: 15px; color: #1F2A37"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F9A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{ x }}</span></sc-for>
                   </div>
                 <div style="display: flex; gap: 10px; margin-top: 4px; padding: 2px 0 2px 12px; border-left: 3px solid #F7BD14; font-size: 15px; line-height: 21px; color: #1F2A37"><span><strong style="font-weight: 600">Quick fix</strong> · {{ td.visit.quick }}</span></div>
                 </div>
@@ -2205,15 +2209,16 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <h1 style="margin: 12px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">{{ sdet.n }}</h1>
           </div>
           <div class="js-head-act">
-            
-            <sc-if value="{{ sdet.notVisit }}" hint-placeholder-val="{{ true }}"><button class="js-btn js-btn-p" onClick="{{ sdet.startV }}" style="min-height: 44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M3 9h18"></path><path d="M12 3 3 8.5V9h18v-.5z"></path><path d="M6 9v9M10 9v9M14 9v9M18 9v9"></path><path d="M4 18h16"></path></svg>Start a school visit</button></sc-if><sc-if value="{{ sdet.inVisit }}" hint-placeholder-val="{{ false }}"><button class="{{ sdet.demoCls }}" onClick="{{ sdet.logDemo }}" style="min-height: 44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"></path><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path><path d="m7 21 5-5 5 5"></path></svg>{{ sdet.demoTxt }}</button></sc-if>
+            <button class="{{ sdet.demoCls }}" onClick="{{ sdet.logDemo }}" style="min-height: 44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"></path><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path><path d="m7 21 5-5 5 5"></path></svg>{{ sdet.demoTxt }}</button>
+            <sc-if value="{{ sdet.notVisit }}" hint-placeholder-val="{{ true }}"><button class="js-btn js-btn-s" onClick="{{ sdet.startV }}" style="min-height: 44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M3 9h18"></path><path d="M12 3 3 8.5V9h18v-.5z"></path><path d="M6 9v9M10 9v9M14 9v9M18 9v9"></path><path d="M4 18h16"></path></svg>Start a school visit</button></sc-if>
+            <button class="js-btn js-btn-p" onClick="{{ sdet.begin }}" style="min-height: 44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h7M9 18h4"></path><path d="M4 6h.01M4 12h.01M4 18h.01"></path><path d="M19 15v6M16 18h6"></path></svg>Begin coaching</button>
           </div>
         </div>
         <sc-if value="{{ sdet.inVisit }}" hint-placeholder-val="{{ false }}">
           <div class="sv-bar js-rise" role="status">
             <span class="sv-dot" aria-hidden="true"></span>
             <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 260px"><strong style="font-size: 16px; color: #1F2A37">{{ sdet.visitTxt }}</strong>
-              <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; color: #3B4652"><sc-if value="{{ sdet.hasObs }}" hint-placeholder-val="{{ false }}">Observed today:<sc-for list="{{ sdet.obsChips }}" as="x" hint-placeholder-count="1"><span class="js-chip" style="background: #E6F3E2; color: #2F6B2E; height: 24px">{{ x.t }}</span></sc-for></sc-if><sc-if value="{{ sdet.noObs }}" hint-placeholder-val="{{ true }}">Use Begin coaching for each class you observe. You come back here after each observation.</sc-if></span></span>
+              <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; color: #3B4652"><sc-if value="{{ sdet.hasObs }}" hint-placeholder-val="{{ false }}">Observed today:<sc-for list="{{ sdet.obsChips }}" as="x" hint-placeholder-count="1"><span class="js-chip" style="background: #E6F3E2; color: #2F6B2E; height: 24px">{{ x.t }}</span></sc-for></sc-if><sc-if value="{{ sdet.noObs }}" hint-placeholder-val="{{ true }}">Use Begin coaching for each class you observe. Continue the visit to add comments and the principal’s next step, then complete it.</sc-if></span></span>
             <button class="js-btn js-btn-p" onClick="{{ sdet.goLog }}" style="min-height: 44px">Continue visit</button>
           </div>
         </sc-if>
@@ -2263,7 +2268,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
               <sc-for list="{{ sdet.status }}" as="r" hint-placeholder-count="4">
                 <button class="js-card js-hov" onClick="{{ r.open }}" aria-label="{{ r.aria }}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 14px 16px 14px; font-family: inherit; text-align: left; cursor: pointer">
                   <span class="js-kpi-l">{{ r.l }}</span>
-                  <span style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t }}</span>
+                  <span class="js-pill" style="display: inline-flex; align-items: center; height: 26px; padding: 0 12px; border-radius: 13px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.t }}</span>
                   <span class="js-foot"><span class="js-upd" title="Last update {{ sdet.upd }}"><svg class="js-updi" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span class="js-updw">Last update </span><span class="js-updw2">Updated </span>{{ sdet.updS }}</span><span class="js-cta2" aria-hidden="true">View classes<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></span>
                 </button>
               </sc-for>
@@ -2452,7 +2457,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <span class="ac-glow" aria-hidden="true" style="position: absolute; left: 32%; bottom: -260px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(225,50,63,.35), rgba(225,50,63,0) 65%); animation-delay: -3s"></span>
             <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
               <div style="flex: 1 1 460px; min-width: 0">
-                <span style="display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-radius: 15px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: 15px; font-weight: 500"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #5DBE7C"></span>About Jumpstart · Leap into Learning</span>
+                <span class="js-pill" style="display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-radius: 15px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); font-size: 15px; font-weight: 500"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #5DBE7C"></span>About Jumpstart · Leap into Learning</span>
                 <h1 class="ac-h1" style="margin: 20px 0 0 0; font-size: 36px; line-height: 44px; font-weight: 700; max-width: 640px; color: #FFFFFF">Every child reading with comprehension by Grade 2.</h1>
                 <p style="margin: 18px 0 0 0; max-width: 580px; font-size: 16.5px; line-height: 26px; color: rgba(255,255,255,.84)">Jumpstart is the early literacy programme for Kindergarten, Grade 1 and Grade 2 in St. Vincent and the Grenadines. Rooted in neuroscience and evidence-based practice, it brings together teacher training, classroom books and ongoing coaching.</p>
                 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
@@ -2581,7 +2586,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
         <section class="js-rise" style="animation-delay: .04s; position: relative; overflow: hidden; padding: 32px 36px 34px 36px; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 16px">
           <span aria-hidden="true" style="position: absolute; right: -60px; top: -80px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(88,144,200,.16), rgba(88,144,200,0) 70%)"></span>
           <div style="position: relative; max-width: 620px">
-            <span style="display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid #DCE3EA; background: #F8FAFD; font-size: 15px; font-weight: 700; color: #004676">Help centre</span>
+            <span class="js-pill" style="display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px; border: 1px solid #DCE3EA; background: #F8FAFD; font-size: 15px; font-weight: 700; color: #004676">Help centre</span>
             <h1 style="margin: 16px 0 0 0; font-size: 32px; line-height: 40px; font-weight: 700; color: #004676">Frequently asked questions</h1>
             <p style="margin: 8px 0 0 0; font-size: 16px; line-height: 24px; color: #3B4652">Quick answers about using the Jumpstart platform. If you can’t find what you need, ask the programme coordinator.</p>
             <div class="js-search" style="margin-top: 22px; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 18px; border-radius: 26px; background: #FFFFFF">
@@ -2930,7 +2935,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
           </sc-if>
           <div style="padding: 18px 24px 6px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
             <span style="font-size: 15px; color: #004676"><strong style="font-weight: 600">{{ m.count }}</strong> of {{ m.den }} {{ m.denTxt }} <strong style="font-weight: 600">({{ m.pct }}%)</strong></span>
-            <span style="display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px; background: {{ m.chipBg }}; color: {{ m.chipFg }}; font-size: 15px; font-weight: 500">{{ m.chip }}</span>
+            <span class="js-pill" style="display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px; background: {{ m.chipBg }}; color: {{ m.chipFg }}; font-size: 15px; font-weight: 500">{{ m.chip }}</span>
           </div>
           <div style="padding: 4px 24px 8px 24px; min-height: 120px">
             <sc-if value="{{ m.hasNames }}" hint-placeholder-val="{{ true }}">
@@ -2979,9 +2984,9 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <button class="js-x" aria-label="Close" onClick="{{ closeModal }}" style="flex: 0 0 auto; width: 40px; height: 40px; margin: -4px -8px 0 0; border: 0; border-radius: 50%; background: transparent; color: #1F2A37; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
           </div>
           <div style="padding: 10px 24px 4px 24px; display: flex; flex-wrap: wrap; gap: 8px">
-            <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ sd.stBg }}; color: {{ sd.stFg }}; font-size: 15px; font-weight: 600">{{ sd.st }}</span>
-            <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ sd.lvBg }}; color: {{ sd.lvFg }}; font-size: 15px; font-weight: 600">Entry · {{ sd.lv }}</span>
-            <span style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 500">{{ sd.book }}</span>
+            <span class="js-pill" style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ sd.stBg }}; color: {{ sd.stFg }}; font-size: 15px; font-weight: 600">{{ sd.st }}</span>
+            <span class="js-pill" style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: {{ sd.lvBg }}; color: {{ sd.lvFg }}; font-size: 15px; font-weight: 600">Entry · {{ sd.lv }}</span>
+            <span class="js-pill" style="display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 500">{{ sd.book }}</span>
           </div>
           <sc-if value="{{ sd.absent }}" hint-placeholder-val="{{ false }}">
             <p style="margin: 14px 24px 0 24px; padding: 12px 14px; border-radius: 12px; background: #FDE7E7; color: #8E1F2E; font-size: 15px; line-height: 20px">Not assessed in the {{ sd.check }} yet. This is not a low result: schedule a catch-up check when the student is back.</p>
@@ -2990,7 +2995,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <sc-for list="{{ sd.rows }}" as="r" hint-placeholder-count="3">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid #DCE3EA; border-radius: 12px">
                 <span style="font-size: 15px; color: #1F2A37">{{ r.l }}</span>
-                <span style="display: inline-flex; align-items: center; gap: 10px"><span style="font-size: 15px; color: #1F2A37">{{ r.v }}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.b }}</span></span>
+                <span style="display: inline-flex; align-items: center; gap: 10px"><span style="font-size: 15px; color: #1F2A37">{{ r.v }}</span><span class="js-pill" style="display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 11px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.b }}</span></span>
               </div>
             </sc-for>
           </div>
@@ -3054,7 +3059,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
           <div style="padding: 4px 24px 0 24px; display: flex; flex-direction: column; gap: 18px">
             <sc-for list="{{ mc.groups }}" as="gp" hint-placeholder-count="3">
               <div>
-<sc-if value="{{ gp.hasT }}" hint-placeholder-val="{{ false }}"><h3 style="margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #004676">{{ gp.t }}<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ gp.n }}</span></h3></sc-if>
+<sc-if value="{{ gp.hasT }}" hint-placeholder-val="{{ false }}"><h3 style="margin: 0 0 4px 0; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #004676">{{ gp.t }}<span class="js-pill" style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">{{ gp.n }}</span></h3></sc-if>
                 <sc-for list="{{ gp.rows }}" as="r" hint-placeholder-count="2">
                   <button class="js-row" onClick="{{ r.go }}" aria-label="{{ r.aria }}">
                     <span style="display: flex; align-items: center; gap: 14px; min-width: 0"><strong style="flex: 0 0 auto; width: 44px; font-size: 18px; font-weight: 500; color: #1F2A37">{{ r.lbl }}</strong><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; color: #1F2A37">{{ r.teacher }}</span><span style="font-size: 15px; color: #6B7684">{{ r.n }} students · {{ r.book }}</span></span></span>
@@ -3080,7 +3085,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
                   <tr>
                     <th scope="row" style="font-size: 15px; font-weight: 500; color: #1F2A37; border-top: 1px solid #EEF1F4">{{ r.lbl }}<span style="display: block; font-size: 15px; font-weight: 400; color: #6B7684">{{ r.teacher }}</span></th>
                     <sc-if value="{{ ms.hasSchool }}" hint-placeholder-val="{{ false }}"><td style="font-size: 15px; color: #3B4652; white-space: normal; min-width: 160px">{{ r.school }}</td></sc-if>
-                    <sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="4"><td class="{{ cl.cls }}"><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ cl.bg }}; color: {{ cl.fg }}; font-size: 15px; font-weight: 600">{{ cl.t }}</span></td></sc-for>
+                    <sc-for list="{{ r.cells }}" as="cl" hint-placeholder-count="4"><td class="{{ cl.cls }}"><span class="js-pill" style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ cl.bg }}; color: {{ cl.fg }}; font-size: 15px; font-weight: 600">{{ cl.t }}</span></td></sc-for>
                   </tr>
                 </sc-for>
               </tbody>
@@ -3121,13 +3126,13 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
                   <sc-if value="{{ r.click }}" hint-placeholder-val="{{ false }}">
                     <button class="js-row" onClick="{{ r.go }}">
                       <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; color: #1F2A37">{{ r.l }}</span><sc-if value="{{ r.hasSub }}" hint-placeholder-val="{{ true }}"><span style="font-size: 15px; color: #6B7684">{{ r.sub }}</span></sc-if></span>
-                      <span style="display: flex; align-items: center; gap: 10px; flex: 0 0 auto"><span style="font-size: 15px; color: #1F2A37">{{ r.v }}</span><sc-if value="{{ r.hasChip }}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.chip }}</span></sc-if></span>
+                      <span style="display: flex; align-items: center; gap: 10px; flex: 0 0 auto"><span style="font-size: 15px; color: #1F2A37">{{ r.v }}</span><sc-if value="{{ r.hasChip }}" hint-placeholder-val="{{ true }}"><span class="js-pill" style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.chip }}</span></sc-if></span>
                     </button>
                   </sc-if>
                   <sc-if value="{{ r.still }}" hint-placeholder-val="{{ true }}">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EEF1F4">
                       <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; color: #1F2A37">{{ r.l }}</span><sc-if value="{{ r.hasSub }}" hint-placeholder-val="{{ false }}"><span style="font-size: 15px; line-height: 19px; color: #3B4652">{{ r.sub }}</span></sc-if></span>
-                      <span style="display: flex; align-items: center; gap: 10px; flex: 0 0 auto"><span style="font-size: 15px; font-weight: 500; color: #1F2A37">{{ r.v }}</span><sc-if value="{{ r.hasChip }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.chip }}</span></sc-if></span>
+                      <span style="display: flex; align-items: center; gap: 10px; flex: 0 0 auto"><span style="font-size: 15px; font-weight: 500; color: #1F2A37">{{ r.v }}</span><sc-if value="{{ r.hasChip }}" hint-placeholder-val="{{ false }}"><span class="js-pill" style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ r.bg }}; color: {{ r.fg }}; font-size: 15px; font-weight: 600">{{ r.chip }}</span></sc-if></span>
                     </div>
                   </sc-if>
                 </sc-for>
@@ -3243,7 +3248,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
                   <span style="display: flex; align-items: center; gap: 12px">
                     <span aria-hidden="true" style="display: inline-flex; gap: 5px"><sc-for list="{{ x.dots }}" as="d" hint-placeholder-count="3"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{ d.bg }}; border: 2px solid {{ d.bd }}"></span></sc-for></span>
                     <sc-if value="{{ x.notAch }}" hint-placeholder-val="{{ true }}"><button class="{{ x.btnCls }}" aria-pressed="{{ x.today }}" onClick="{{ x.toggle }}">{{ x.btnTxt }}</button></sc-if>
-                    <sc-if value="{{ x.ach }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; background: #E6F3E2; color: #2F6B2E; font-size: 15px; font-weight: 600">Achieved</span></sc-if>
+                    <sc-if value="{{ x.ach }}" hint-placeholder-val="{{ false }}"><span class="js-pill" style="display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; background: #E6F3E2; color: #2F6B2E; font-size: 15px; font-weight: 600">Achieved</span></sc-if>
                   </span>
                 </div>
               </sc-for>
@@ -3287,7 +3292,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
               <h3 class="js-fh">Class implementation</h3>
               <sc-for list="{{ fm.st }}" as="x" hint-placeholder-count="4">
                 <div class="js-frow">
-                  <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 200px"><span style="font-size: 15px; color: #1F2A37">{{ x.t }} <sc-if value="{{ x.changed }}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">Updated</span></sc-if></span><span style="font-size: 15px; color: #6B7684">{{ x.prevTxt }}</span></span>
+                  <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 200px"><span style="font-size: 15px; color: #1F2A37">{{ x.t }} <sc-if value="{{ x.changed }}" hint-placeholder-val="{{ false }}"><span class="js-pill" style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: #EEF2F9; color: #004676; font-size: 15px; font-weight: 600">Updated</span></sc-if></span><span style="font-size: 15px; color: #6B7684">{{ x.prevTxt }}</span></span>
                   <div class="js-seg3" role="group" aria-label="{{ x.t }} status"><sc-for list="{{ x.opts }}" as="o" hint-placeholder-count="3"><button class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="background: {{ o.bg }}; color: {{ o.fg }}">{{ o.t }}</button></sc-for></div>
                 </div>
               </sc-for>
@@ -3321,7 +3326,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             </div>
             <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #EEF1F4">
               <span style="font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6B7684">Strengths</span>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ vd.strengths }}" as="x" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #E3E6EA; border-radius: 15px; background: #FFFFFF; font-size: 15px; color: #1F2A37"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F9A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{ x }}</span></sc-for></div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ vd.strengths }}" as="x" hint-placeholder-count="2"><span class="js-pill" style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border: 1px solid #E3E6EA; border-radius: 15px; background: #FFFFFF; font-size: 15px; color: #1F2A37"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F9A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>{{ x }}</span></sc-for></div>
             </div>
             <div style="display: flex; gap: 10px; padding: 2px 0 2px 12px; border-left: 3px solid #F7BD14; font-size: 15px; line-height: 21px; color: #1F2A37"><span><strong style="font-weight: 600">Quick fix</strong> · {{ vd.quick }}</span></div>
             <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #EEF1F4">
@@ -3449,7 +3454,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
             <div style="margin-top: 10px">
               <button class="js-uitem" aria-expanded="{{ ng.exp }}" onClick="{{ ng.toggle }}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid #DCE3EA; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
                 <span style="font-size: 15px; font-weight: 600; color: #1F2A37">{{ ng.t }}</span>
-                <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: {{ ng.cBg }}; color: {{ ng.cFg }}; font-size: 15px; font-weight: 600">{{ ng.n }}</span>
+                <span class="js-pill" style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; background: {{ ng.cBg }}; color: {{ ng.cFg }}; font-size: 15px; font-weight: 600">{{ ng.n }}</span>
                 <span style="flex: 1 1 auto"></span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7684" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform .4s cubic-bezier(.32,.72,0,1); transform: {{ ng.chev }}"><path d="M6 9l6 6 6-6"></path></svg>
               </button>
@@ -3460,7 +3465,7 @@ button.js-ltb:hover .js-ltb-t{text-decoration:underline;text-underline-offset:3p
                     <sc-for list="{{ ng.items }}" as="nt" hint-placeholder-count="3">
                       <li class="{{ nt.cls }}" style="animation-delay: {{ nt.delay }}; position: relative; border-bottom: 1px solid #EEF1F4; background: {{ nt.bg }}; margin: 0 -10px; padding: 0 10px; border-radius: 10px">
                         <button class="js-nt-body" onClick="{{ nt.read }}" aria-label="{{ nt.aria }}" style="width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 32px 12px 0; border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer">
-                          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: #6B7684"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: {{ nt.tagBg }}; color: {{ nt.tagFg }}; font-size: 15px; font-weight: 600">{{ nt.tag }}</span>{{ nt.time }}</span>
+                          <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: #6B7684"><span class="js-pill" style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: {{ nt.tagBg }}; color: {{ nt.tagFg }}; font-size: 15px; font-weight: 600">{{ nt.tag }}</span>{{ nt.time }}</span>
                           <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 20px; font-weight: {{ nt.tw }}; color: #1F2A37"><sc-if value="{{ nt.unread }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #004676"></span></sc-if>{{ nt.t }}</span>
                           <span style="font-size: 15px; line-height: 20px; color: #6B7684">{{ nt.d }}</span>
                         </button>
@@ -4874,8 +4879,7 @@ class Component extends DCLogic {
             opts: STS.map((S2, v) => ({ t: S2.t, cls: 'ss-opt' + (v === c.st[k] ? ' ss-opt-on' : ''), bg: S2.bg, fg: S2.fg, pick: () => { const today = (vs && vs.date) || VDATE; if (v !== c.st[k]) { c.st = Object.assign({}, c.st, { [k]: v }); c.stD = Object.assign({}, c.stD || {}, { [k]: today }); c.stUpd = today; this.recalc(); toastFn(l + ' for class ' + c.lbl + ' set to ' + S2.t + '.'); } this.setState({ ssEdit: null }); } })) }; }) })),
         demoN: demoCount(sD), demoDone: demoCount(sD) >= 3, demoCls: 'js-btn ' + (demoCount(sD) >= 3 ? 'sv-demo-done' : 'js-btn-s'), demoTxt: 'Log demonstration (' + demoCount(sD) + '/3)',
         logDemo: () => { startVisitAt(sD.id); go('demo', { school: sD.id }); },
-        begin: () => { startVisitAt(sD.id); openModal({ kind: 'info', title: 'Begin coaching', sub: sD.n + ' · choose the class you are observing', blocks: [{ h: '', hasH: false, hasText: false, text: '',
-          rows: cls.map((c) => { const inC = D.teachers.filter((t) => t.school === sD.id && t.classKeys.indexOf(c.key) >= 0); const t2 = inC.find((t) => t.role === 'Class teacher') || inC[0]; const seen = vs && vs.school === sD.id && vs.obs.indexOf(c.lbl) >= 0; return row('Class ' + c.lbl + ' · ' + c.teacher, '', { sub: c.g.book + ' · ' + c.n + ' students', hasSub: true, chip: seen ? 'Observed today' : '', hasChip: !!seen, bg: '#E6F3E2', fg: '#2F6B2E', click: !!t2, still: !t2, go: () => openCoachFor(t2) }); }) }] }); },
+        begin: () => { startVisitAt(sD.id); this.setState({ bp: { school: sD.id, grade: 'all', sort: 'need', q: '' } }); openModal({ kind: 'pickTeacher' }); },
         notVisit: !(vs && vs.school === sD.id), startV: () => { startVisitAt(sD.id); go('logvisit', { school: sD.id, force: true }); }, goLog: () => go('logvisit', { school: sD.id, force: true }),
         inVisit: !!(vs && vs.school === sD.id), visitTxt: vs && vs.school === sD.id ? 'School visit in progress · ' + fmt(vs.date) : '',
         obsChips: vs && vs.school === sD.id ? vs.obs.map((x) => ({ t: 'Class ' + x })) : [], hasObs: !!(vs && vs.school === sD.id && vs.obs.length), noObs: !(vs && vs.school === sD.id && vs.obs.length),
